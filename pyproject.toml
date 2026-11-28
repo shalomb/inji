@@ -19,6 +19,7 @@ dependencies = [
     "python-tr",
     "pyyaml>=6.0.2",
     "requests>=2.32.0",
+    "urllib3>=2.8.0",
     "MarkupSafe>=2.1.5"
 ]
 keywords = ["jinja", "jinja2", "templating"]
@@ -59,7 +60,6 @@ build = [
 ]
 security = [
     "pip-audit>=2.6.0",
-    "safety>=3.0.0"
 ]
 
 [tool.hatch.build.targets.wheel]
