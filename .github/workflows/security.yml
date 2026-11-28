@@ -6,6 +6,7 @@ on:
   schedule:
     # Run security checks weekly on Mondays at 10:00 UTC
     - cron: '0 10 * * 1'
+  workflow_dispatch:
 
 # Least privilege: these jobs only read the repo. Nothing here writes to it.
 permissions:
