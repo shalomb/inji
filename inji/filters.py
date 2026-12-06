@@ -8,6 +8,7 @@ import os
 import sys
 import time
 from datetime import datetime
+from typing import Any
 
 import more_itertools
 import tr as _tr
@@ -19,7 +20,7 @@ from . import utils
 # test coverage (nice trick to fool pycoverage eh!)
 # Set these up for proper unit (not end-to-end) tests.
 
-filters = dict(
+filters: dict[str, Any] = dict(
     append=(""" Append values to the input list """, lambda v, *p: list(v) + list(p)),
     cat=(
         """ Concatenate "STDIN" (i.e. -) with contents of files named """,
@@ -141,14 +142,10 @@ filters = dict(
     ),
 )
 
-filters.update(
-    {
-        # Seems del is specially treated inside dict()
-        "del": (
-            """ Remove item at index x from list """,
-            lambda lst, x: [*lst[:x], *lst[(x + 1) :]],
-        ),
-    }
+# "del" is a keyword, so it can't be a dict() kwarg above
+filters["del"] = (
+    """ Remove item at index x from list """,
+    lambda lst, x: [*lst[:x], *lst[(x + 1) :]],
 )
 
 try:

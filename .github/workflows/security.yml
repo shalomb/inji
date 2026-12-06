@@ -30,7 +30,7 @@ jobs:
       run: make sync
 
     - name: Install security tools
-      run: uv sync --extra security
+      run: uv sync --only-group security
 
     - name: Run pip-audit for vulnerability scanning
       run: uv run pip-audit --desc
