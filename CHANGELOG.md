@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.3](https://github.com/shalomb/inji/compare/v0.6.2...v0.6.3) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** clear Dependabot alerts, floor urllib3, harden security workflow ([#42](https://github.com/shalomb/inji/issues/42)) ([35183a9](https://github.com/shalomb/inji/commit/35183a9bf956ec37ba89731b2964859ccea49792))
+* **deps:** Upgrade authlib, urllib3, idna; bump dependency-review-action ([#28](https://github.com/shalomb/inji/issues/28)) ([69d787e](https://github.com/shalomb/inji/commit/69d787e65c86384d7a9fb9e217fd7f20ac539618))
+* **deps:** upgrade vulnerable transitive deps in lockfile ([#43](https://github.com/shalomb/inji/issues/43)) ([7e735ab](https://github.com/shalomb/inji/commit/7e735abf0618adae74344008edf318a3897a8a40))
+
 ## [0.6.2](https://github.com/shalomb/inji/compare/inji-v0.6.1...inji-v0.6.2) (2026-05-06)
 
 
