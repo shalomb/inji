@@ -4,7 +4,7 @@
 version: 2
 updates:
   # Monitor pyproject.toml for Python package updates
-  - package-ecosystem: "pip"
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -12,15 +12,16 @@ updates:
       time: "09:00"
       timezone: "UTC"
     open-pull-requests-limit: 10
-    reviewers:
-      - "shalomb"
     assignees:
       - "shalomb"
     labels:
       - "dependencies"
       - "python"
     commit-message:
-      prefix: "deps"
+      # Conventional Commits so release-please sees them:
+      # runtime deps -> fix(deps) (patch release), dev deps -> chore(deps)
+      prefix: "fix"
+      prefix-development: "chore"
       include: "scope"
     # Group related updates together to reduce PR noise
     groups:
@@ -31,6 +32,9 @@ updates:
           - "requests"
           - "markdown"
           - "markupsafe"
+        applies-to: security-updates
+      runtime-dependencies:
+        dependency-type: "production"
         update-types:
           - "minor"
           - "patch"
@@ -61,8 +65,6 @@ updates:
       time: "09:00"
       timezone: "UTC"
     open-pull-requests-limit: 5
-    reviewers:
-      - "shalomb"
     assignees:
       - "shalomb"
     labels:
