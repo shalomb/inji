@@ -1,7 +1,7 @@
-[![Pythons](https://img.shields.io/badge/python-3.5%E2%80%933.9%20%7C%20pypy-blue.svg)](.travis.yml)
-[![Build Status](https://travis-ci.org/shalomb/inji.svg?branch=develop)](https://travis-ci.org/shalomb/inji)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/shalomb/inji/badges/quality-score.png?b=develop)](https://scrutinizer-ci.com/g/shalomb/inji/?branch=develop)
-[![Code Coverage](https://scrutinizer-ci.com/g/shalomb/inji/badges/coverage.png?b=develop)](https://scrutinizer-ci.com/g/shalomb/inji/?branch=develop)
+[![PyPI](https://img.shields.io/pypi/v/inji.svg)](https://pypi.org/project/inji/)
+[![Python](https://img.shields.io/pypi/pyversions/inji.svg)](https://pypi.org/project/inji/)
+[![Tests](https://github.com/shalomb/inji/actions/workflows/test.yml/badge.svg)](https://github.com/shalomb/inji/actions/workflows/test.yml)
+[![Security](https://github.com/shalomb/inji/actions/workflows/security.yml/badge.svg)](https://github.com/shalomb/inji/actions/workflows/security.yml)
 
 ![inji](./inji-logo.png)
 
@@ -12,9 +12,10 @@ If you've ever found yourself maintaining ten nearly identical Dockerfiles, or w
 ### Installation
 
 ```bash
-pip install inji
+uv tool install inji   # or: pipx install inji / pip install inji
+uvx inji --help        # run without installing
 ```
-*(Requires Python 3.6+)*
+*(Requires Python 3.12+; use `inji<0.6` on older Pythons — see [ADR-0002](architecture/ADRs/ADR-0002-python-312-floor.md).)*
 
 ### Why use this?
 
@@ -175,3 +176,13 @@ Only potential ideas so far—no commitment is made:
 * [ ] Dry-run syntax checking
 * [ ] Document patterns driving the design and refactor docs
 * [ ] Document use of macros and vars collections
+
+### Troubleshoot
+
+| Symptom | Go to |
+|---|---|
+| `Requires-Python` error on install | [ADR-0002](architecture/ADRs/ADR-0002-python-312-floor.md) |
+| Unexpected variable value | [Order of Precedence](#order-of-precedence) |
+| Bug or feature request | [Issues](https://github.com/shalomb/inji/issues); security: [SECURITY.md](SECURITY.md) |
+
+Contributors and agents: start at [AGENTS.md](AGENTS.md).

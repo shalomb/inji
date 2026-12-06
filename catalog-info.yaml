@@ -1,0 +1,29 @@
+# Repo manifest (declarative-repo spec, ecosystem.md).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: inji
+  description: Render parametrized Jinja2 templates at the CLI
+  annotations:
+    github.com/project-slug: shalomb/inji
+    declarative-repo/conforms-to: "declarative-repo@0.1"
+    declarative-repo/level: "L1"
+    # Plane map: role -> path(s). Empty = role not used.
+    declarative-repo/role.code: "inji/"
+    declarative-repo/role.scenarios: "tests/e2e/"
+    declarative-repo/role.tests: "tests/unit/ tests/integration/"
+    declarative-repo/role.fitness: "pyproject.toml ([tool.ruff], [tool.ty])"
+    declarative-repo/role.contracts: ""
+    declarative-repo/role.reference: "README.md"
+    # Ladder binding: station -> the one command that runs it.
+    declarative-repo/station.commit: ".githooks/pre-commit"
+    declarative-repo/station.merge: "just test"
+    declarative-repo/station.scheduled: ".github/workflows/security.yml"
+spec:
+  type: library
+  lifecycle: production
+  owner: user:shalomb
+  system: inji
+  providesApis: []
+  consumesApis: []
+  dependsOn: []
