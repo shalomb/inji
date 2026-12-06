@@ -25,7 +25,7 @@ def pkg_location():
 
 def _version():
     try:
-        return version(__package__)
+        return version("inji")
     except Exception:
         return "unknown"
 

@@ -42,24 +42,23 @@ Issues = "https://github.com/shalomb/inji/issues"
 [project.scripts]
 inji = "inji.cli:main"
 
-[project.optional-dependencies]
-dev = [
-    "ruff>=0.4.0",
-]
+[dependency-groups]
+# PEP 735 groups: never shipped in package metadata. `uv sync` installs the
+# `dev` group by default; it includes the others.
+lint = ["ruff>=0.4.0", "ty"]
 test = [
     "ansible>=2.8",
     "cffi>=1.14.2",
     "coverage",
     "pytest",
     "pytest-cov",
-    "pytest-tap"
+    "pytest-tap",
 ]
-build = [
-    "twine",
-    "build"
-]
-security = [
-    "pip-audit>=2.6.0",
+security = ["pip-audit>=2.6.0"]
+dev = [
+    { include-group = "lint" },
+    { include-group = "test" },
+    { include-group = "security" },
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -74,6 +73,12 @@ addopts = "-ra -q -rxXs --color=auto --tb=short -W ignore::DeprecationWarning --
 # ---------------------------------------------------------------------------
 # coverage
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# ty — type checker
+# ---------------------------------------------------------------------------
+[tool.ty.src]
+include = ["inji"]
+
 [tool.coverage.run]
 omit = [
     "*/site-packages/*",

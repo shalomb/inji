@@ -20,7 +20,7 @@ default:
 
 # Install / sync all dependencies from pyproject.toml (dev + test groups)
 sync:
-    @uv sync --extra dev --extra test
+    @uv sync
 
 # Install package in editable mode (for local development)
 dev: sync
@@ -84,7 +84,7 @@ test-cov: sync
     @printf "  ✅ coverage OK\n"
 
 # Full graduated test ladder (all phases, fail-fast)
-test: sync test-syntax test-lint test-unit test-cov
+test: sync test-syntax test-lint typecheck test-unit test-cov
     @printf "\n✅  All phases passed (syntax → lint → unit → coverage)\n"
 
 # Report slowest tests
@@ -107,6 +107,10 @@ lint-fix:
 fmt:
     @uv run ruff format inji/ tests/
 
+# Type-check with ty
+typecheck:
+    @uv run ty check
+
 # Check formatting without modifying files
 fmt-check:
     @uv run ruff format --check inji/ tests/
@@ -117,7 +121,6 @@ fmt-check:
 
 # Build wheel + sdist and validate with twine
 build: clean sync
-    @uv sync --extra build
     @uv build
     @uv run twine check dist/*
 

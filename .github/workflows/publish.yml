@@ -22,7 +22,7 @@ jobs:
         run: uv python install 3.12
 
       - name: Sync dependencies
-        run: uv sync --extra test
+        run: uv sync
 
       - name: Run tests
         run: make test
@@ -32,8 +32,7 @@ jobs:
 
       - name: Verify distributions with twine
         run: |
-          uv sync --extra build
-          uv run twine check dist/*
+          uvx twine check dist/*
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
