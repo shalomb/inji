@@ -1,4 +1,6 @@
-# ADR-001: Testing Pyramid Strategy for inji
+[← AGENTS](../../AGENTS.md)
+
+# ADR-0001: Testing Pyramid Strategy for inji
 
 **Status:** PROPOSED  
 **Date:** 2026-02-27  
